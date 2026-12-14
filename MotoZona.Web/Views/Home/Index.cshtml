@@ -1,0 +1,104 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Начало";
+}
+
+@section Hero {
+    <section class="hero">
+        <div class="container">
+            <h1>Карай с <span>МотоЗона</span></h1>
+            <p>Нови и употребявани мотори от водещите марки, собствен сервиз и онлайн магазин</p>
+            <a asp-controller="Motorcycles" asp-action="New" class="btn btn-moto btn-lg me-2 mb-2">Нови мотори</a>
+            <a asp-controller="Motorcycles" asp-action="Used" class="btn btn-outline-light btn-lg mb-2">Употребявани мотори</a>
+
+            <!-- Бързо търсене -->
+            <form asp-controller="Motorcycles" asp-action="All" method="get" class="row justify-content-center mt-4">
+                <div class="col-md-6 col-lg-5">
+                    <div class="input-group">
+                        <input type="text" name="Search" class="form-control form-control-lg" placeholder="Търси марка или модел, напр. Yamaha" />
+                        <button class="btn btn-moto" type="submit">Търси</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-4">
+                    <div class="number">@Model.NewCount</div>
+                    <div>нови мотора</div>
+                </div>
+                <div class="col-4">
+                    <div class="number">@Model.UsedCount</div>
+                    <div>употребявани</div>
+                </div>
+                <div class="col-4">
+                    <div class="number">@Model.BrandsCount</div>
+                    <div>марки</div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Текст, който администраторът може да променя -->
+@if (Model.Page != null)
+{
+    <section class="row align-items-center my-4">
+        <div class="col-lg-7">
+            <h2 class="section-title">@Model.Page.Title</h2>
+            @foreach (var line in Model.Page.Content.Split('\n'))
+            {
+                <p>@line</p>
+            }
+        </div>
+        <div class="col-lg-5">
+            <ul class="list-group">
+                <li class="list-group-item">&#10004; Над 15 години опит</li>
+                <li class="list-group-item">&#10004; Фабрична гаранция за новите мотори</li>
+                <li class="list-group-item">&#10004; Проверка на всеки употребяван мотор</li>
+                <li class="list-group-item">&#10004; Собствен сервиз с оригинални части</li>
+                <li class="list-group-item">&#10004; Онлайн поръчка и доставка в цялата страна</li>
+            </ul>
+        </div>
+    </section>
+}
+
+<!-- Категории -->
+<section>
+    <h2 class="section-title">Категории</h2>
+    <div class="row">
+        @foreach (var category in Model.Categories)
+        {
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <a class="category-box" asp-controller="Motorcycles" asp-action="All" asp-route-CategoryId="@category.Id">
+                    <strong>@category.Name</strong><br />
+                    <span class="count">@category.Motorcycles.Count бр.</span>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Последни мотори -->
+<section>
+    <h2 class="section-title">Последно добавени</h2>
+    <div class="row">
+        @foreach (var motorcycle in Model.Latest)
+        {
+            <partial name="_MotorcycleCard" model="motorcycle" />
+        }
+    </div>
+    <div class="text-center">
+        <a asp-controller="Motorcycles" asp-action="All" class="btn btn-outline-moto">Виж всички мотори &rarr;</a>
+    </div>
+</section>
+
+<!-- Призив за сервиз -->
+<section class="contact-info text-center mt-5">
+    <h3>Нужен ли е сервиз на твоя мотор?</h3>
+    <p>Годишно обслужване, смяна на гуми, диагностика и ремонт. Запази час онлайн!</p>
+    <a asp-controller="Contacts" asp-action="Index" class="btn btn-moto">Запази час</a>
+</section>

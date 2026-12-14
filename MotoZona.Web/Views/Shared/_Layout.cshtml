@@ -1,0 +1,155 @@
+@using Microsoft.AspNetCore.Identity
+@using MotoZona.Services.Interfaces
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject ICartService CartService
+@{
+    // Брой мотори в количката (показва се до иконата)
+    int cartCount = 0;
+    bool isAdmin = User.IsInRole(DbSeeder.AdminRole);
+    bool isClient = User.IsInRole(DbSeeder.ClientRole);
+    if (SignInManager.IsSignedIn(User) && isClient)
+    {
+        cartCount = await CartService.CountAsync(UserManager.GetUserId(User)!);
+    }
+    string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="МотоЗона - нови и употребявани мотори, сервиз и онлайн магазин" />
+    <title>@ViewData["Title"] - МотоЗона</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Горна лента с контакти -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container d-flex justify-content-between">
+                <span>&#9742; 0888 777 555 &nbsp; | &nbsp; &#9993; info@motozona.bg</span>
+                <span>Пон - Пет: 09:00 - 18:30 &nbsp; | &nbsp; Съб: 10:00 - 15:00</span>
+            </div>
+        </div>
+
+    <!-- Главно меню -->
+        <nav class="navbar navbar-expand-lg navbar-dark main-nav sticky-top">
+            <div class="container">
+                <a class="navbar-brand logo" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="logo-moto">Мото</span><span class="logo-zona">Зона</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Меню">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">Начало</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Brands" ? "active" : "")" asp-area="" asp-controller="Brands" asp-action="Index">Марки и модели</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Motorcycles" && action == "New" ? "active" : "")" asp-area="" asp-controller="Motorcycles" asp-action="New">Нови мотори</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Motorcycles" && action == "Used" ? "active" : "")" asp-area="" asp-controller="Motorcycles" asp-action="Used">Употребявани мотори</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Contacts" ? "active" : "")" asp-area="" asp-controller="Contacts" asp-action="Index">Контакти и сервиз</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            if (isAdmin)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link nav-admin" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">&#9881; Админ панел</a>
+                                </li>
+                            }
+                            if (isClient)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Orders">Моите поръчки</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link cart-link" asp-area="" asp-controller="Cart" asp-action="Index">
+                                        &#128722; Количка
+                                        @if (cartCount > 0)
+                                        {
+                                            <span class="cart-count">@cartCount</span>
+                                        }
+                                    </a>
+                                </li>
+                            }
+                            <li class="nav-item">
+                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="nav-link btn btn-link" title="@User.Identity?.Name">Изход</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">Вход</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-moto btn-sm ms-lg-2 mt-1" asp-area="" asp-controller="Account" asp-action="Register">Регистрация</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    @* Голямото изображение на началната страница се слага тук *@
+    @RenderSection("Hero", required: false)
+
+    <main class="container py-4">
+        <partial name="_Alerts" />
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="logo"><span class="logo-moto">Мото</span><span class="logo-zona">Зона</span></h5>
+                    <p>Нови и употребявани мотори от водещите световни марки. Собствен сервиз и онлайн магазин.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Бързи връзки</h5>
+                    <ul class="list-unstyled">
+                        <li><a asp-area="" asp-controller="Brands" asp-action="Index">Марки и модели</a></li>
+                        <li><a asp-area="" asp-controller="Motorcycles" asp-action="New">Нови мотори</a></li>
+                        <li><a asp-area="" asp-controller="Motorcycles" asp-action="Used">Употребявани мотори</a></li>
+                        <li><a asp-area="" asp-controller="Contacts" asp-action="Index">Контакти и сервиз</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Контакти</h5>
+                    <p>
+                        гр. Пловдив, бул. „Христо Ботев“ № 120<br />
+                        &#9742; 0888 777 555<br />
+                        &#9993; info@motozona.bg
+                    </p>
+                </div>
+            </div>
+            <hr />
+            <p class="text-center mb-0 small">&copy; @DateTime.Now.Year МотоЗона. Дипломен проект.</p>
+        </div>
+    </footer>
+
+    <!-- Бутон "нагоре" -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,71 @@
+@model List<Brand>
+@{
+    ViewData["Title"] = "Марки и модели";
+}
+
+@section Hero {
+    <div class="page-header">
+        <h1>Марки и модели</h1>
+        <p>Мотори от най-известните производители в света</p>
+    </div>
+}
+
+<!-- Бързи връзки към всяка марка -->
+<div class="brand-nav text-center mb-4">
+    @foreach (var brand in Model)
+    {
+        <a href="#brand-@brand.Id">@brand.Name</a>
+    }
+</div>
+
+@foreach (var brand in Model)
+{
+    <section class="brand-block" id="brand-@brand.Id">
+        <div class="row">
+            <div class="col-lg-4 mb-3">
+                @if (!string.IsNullOrEmpty(brand.LogoUrl))
+                {
+                    <img src="@brand.LogoUrl" alt="@brand.Name" class="img-fluid mb-2" style="max-height: 60px;" />
+                }
+                <h2>@brand.Name</h2>
+                <p class="brand-country">&#127758; @brand.Country</p>
+                <p>@brand.Description</p>
+                <a asp-controller="Motorcycles" asp-action="All" asp-route-BrandId="@brand.Id" class="btn btn-sm btn-outline-moto">Всички мотори @brand.Name</a>
+            </div>
+            <div class="col-lg-8">
+                @if (brand.Motorcycles.Count == 0)
+                {
+                    <p class="text-muted">В момента няма мотори от тази марка.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle table-moto">
+                            <thead>
+                                <tr>
+                                    <th>Модел</th>
+                                    <th>Категория</th>
+                                    <th>Година</th>
+                                    <th>Състояние</th>
+                                    <th class="text-end">Цена</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var m in brand.Motorcycles.OrderBy(x => x.Model))
+                                {
+                                    <tr>
+                                        <td><a asp-controller="Motorcycles" asp-action="Details" asp-route-id="@m.Id" class="fw-bold">@m.Model</a></td>
+                                        <td>@m.Category?.Name</td>
+                                        <td>@m.Year</td>
+                                        <td>@(m.IsNew ? "Нов" : "Употребяван")</td>
+                                        <td class="text-end fw-bold">@Format.Price(m.Price)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

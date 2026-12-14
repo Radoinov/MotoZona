@@ -1,0 +1,30 @@
+@model PageContent
+@{
+    ViewData["Title"] = "Редактиране на страница";
+}
+
+<h1>Редактиране на страница</h1>
+
+<div class="form-box" style="max-width: 900px;">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Key" />
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content" class="form-control" rows="10"></textarea>
+            <div class="form-text">Всеки нов ред се показва като отделен абзац.</div>
+            <span asp-validation-for="Content"></span>
+        </div>
+        <button type="submit" class="btn btn-moto">Запиши</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

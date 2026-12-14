@@ -1,0 +1,472 @@
+/* =========================================
+   МотоЗона - основни стилове на сайта
+   Цветове: черно (#111) и оранжево (#ff6b00)
+   ========================================= */
+
+:root {
+    --moto-orange: #ff6b00;
+    --moto-orange-dark: #d95a00;
+    --moto-dark: #111111;
+    --moto-gray: #f4f4f4;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #fafafa;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--moto-orange-dark);
+}
+
+/* ---------- Горна лента ---------- */
+.top-bar {
+    background-color: #000;
+    color: #aaa;
+    font-size: 13px;
+    padding: 5px 0;
+}
+
+/* ---------- Меню ---------- */
+.main-nav {
+    background-color: var(--moto-dark);
+    border-bottom: 3px solid var(--moto-orange);
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.logo-moto {
+    color: #fff;
+}
+
+.logo-zona {
+    color: var(--moto-orange);
+}
+
+.main-nav .nav-link {
+    color: #ddd;
+    font-weight: 600;
+}
+
+.main-nav .nav-link.active {
+    color: #fff;
+}
+
+.nav-admin {
+    color: var(--moto-orange) !important;
+}
+
+.cart-count {
+    background-color: var(--moto-orange);
+    color: #fff;
+    border-radius: 50%;
+    padding: 1px 7px;
+    font-size: 12px;
+    margin-left: 3px;
+}
+
+/* ---------- Бутони ---------- */
+.btn-moto {
+    background-color: var(--moto-orange);
+    border: 2px solid var(--moto-orange);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-moto:hover,
+.btn-moto:focus {
+    background-color: var(--moto-orange);
+    border-color: var(--moto-orange);
+    color: #fff;
+}
+
+.btn-outline-moto {
+    border: 2px solid var(--moto-orange);
+    color: var(--moto-orange);
+    font-weight: 600;
+}
+
+.btn-outline-moto:hover {
+    color: var(--moto-orange);
+}
+
+/* ---------- Голямо изображение (Hero) ---------- */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)), url("/images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 110px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: var(--moto-orange);
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+/* Заглавие на страница */
+.page-header {
+    background-color: var(--moto-dark);
+    color: #fff;
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 3px solid var(--moto-orange);
+}
+
+.page-header h1 {
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.page-header p {
+    color: #bbb;
+    margin: 0;
+}
+
+.section-title {
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 30px 0 20px 0;
+    padding-left: 12px;
+    border-left: 6px solid var(--moto-orange);
+}
+
+/* ---------- Статистика ---------- */
+.stats {
+    background-color: var(--moto-orange);
+    color: #fff;
+    padding: 25px 0;
+    text-align: center;
+}
+
+.stats .number {
+    font-size: 40px;
+    font-weight: 800;
+}
+
+/* ---------- Карти с мотори ---------- */
+.moto-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.moto-card-img {
+    position: relative;
+    display: block;
+    height: 220px;
+    overflow: hidden;
+    background-color: #ddd;
+}
+
+.moto-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-new,
+.badge-used {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.badge-new {
+    background-color: var(--moto-orange);
+}
+
+.badge-used {
+    background-color: #333;
+}
+
+.moto-card-body {
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.moto-card-category {
+    color: #888;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.moto-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 3px 0 10px 0;
+}
+
+.moto-card-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.moto-card-specs li {
+    background-color: var(--moto-gray);
+    font-size: 13px;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.moto-card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.moto-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--moto-orange-dark);
+}
+
+/* ---------- Категории на началната страница ---------- */
+.category-box {
+    display: block;
+    background-color: var(--moto-dark);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 4px solid var(--moto-orange);
+    height: 100%;
+}
+
+.category-box .count {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ---------- Филтър ---------- */
+.filter-box {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+/* ---------- Детайли за мотор ---------- */
+.details-img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.spec-table th {
+    width: 45%;
+    background-color: var(--moto-gray);
+}
+
+.details-price {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--moto-orange-dark);
+}
+
+/* ---------- Марки ---------- */
+.brand-block {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid var(--moto-orange);
+}
+
+.brand-block h2 {
+    font-weight: 800;
+}
+
+.brand-country {
+    color: #888;
+    font-size: 14px;
+}
+
+.brand-nav a {
+    display: inline-block;
+    margin: 4px;
+    padding: 6px 14px;
+    background-color: var(--moto-dark);
+    color: #fff;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* ---------- Формуляри ---------- */
+.form-box {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--moto-orange);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.25);
+}
+
+.field-validation-error {
+    color: #dc3545;
+    font-size: 14px;
+}
+
+.contact-info {
+    background-color: var(--moto-dark);
+    color: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    height: 100%;
+}
+
+.contact-info h3 {
+    color: var(--moto-orange);
+}
+
+.map-frame {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* ---------- Таблици ---------- */
+.table-moto thead {
+    background-color: var(--moto-dark);
+    color: #fff;
+}
+
+.cart-img {
+    width: 90px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ---------- Футър ---------- */
+.site-footer {
+    background-color: var(--moto-dark);
+    color: #bbb;
+    padding: 40px 0 20px 0;
+    margin-top: 40px;
+    border-top: 4px solid var(--moto-orange);
+}
+
+.site-footer h5 {
+    color: #fff;
+    font-weight: 700;
+}
+
+.site-footer a {
+    color: #bbb;
+    text-decoration: none;
+}
+
+/* ---------- Без смяна на цвета при посочване с мишката ---------- */
+/* Bootstrap сменя цвета на бутоните и линковете при посочване - тук го изключваме */
+a:hover {
+    color: var(--moto-orange-dark);
+}
+
+.category-box:hover,
+.brand-nav a:hover {
+    color: #fff;
+}
+
+.main-nav .nav-link:hover {
+    color: #ddd;
+}
+
+.main-nav .nav-link.active:hover {
+    color: #fff;
+}
+
+.site-footer a:hover {
+    color: #bbb;
+}
+
+.btn-outline-secondary:hover { color: #6c757d; background-color: transparent; }
+.btn-outline-danger:hover { color: #dc3545; background-color: transparent; }
+.btn-outline-primary:hover { color: #0d6efd; background-color: transparent; }
+.btn-outline-light:hover { color: #f8f9fa; background-color: transparent; }
+.btn-dark:hover { color: #fff; background-color: #212529; border-color: #212529; }
+.btn-success:hover { color: #fff; background-color: #198754; border-color: #198754; }
+.btn-link:hover { color: inherit; }
+
+/* ---------- Адаптивен дизайн (телефони и таблети) ---------- */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .details-price {
+        font-size: 30px;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+}

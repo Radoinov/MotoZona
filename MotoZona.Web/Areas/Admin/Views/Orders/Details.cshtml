@@ -1,0 +1,59 @@
+@model Order
+@{
+    ViewData["Title"] = "Поръчка № " + Model.Id;
+}
+
+<h1>Поръчка № @Model.Id <partial name="_OrderStatus" model="Model.Status" /></h1>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="form-box">
+            <h2 class="h5 fw-bold">Данни на клиента</h2>
+            <table class="table">
+                <tr><th>Име</th><td>@Model.FullName</td></tr>
+                <tr><th>Телефон</th><td>@Model.Phone</td></tr>
+                <tr><th>Адрес</th><td>@Model.Address</td></tr>
+                <tr><th>Бележка</th><td>@Model.Note</td></tr>
+                <tr><th>Дата</th><td>@Format.DateTime(Model.CreatedOn)</td></tr>
+            </table>
+
+            <h2 class="h5 fw-bold mt-3">Смяна на статуса</h2>
+            <form asp-action="ChangeStatus" method="post" class="d-flex gap-2">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <select name="status" class="form-select">
+                    <option value="0" selected="@(Model.Status == OrderStatus.New)">Нова</option>
+                    <option value="1" selected="@(Model.Status == OrderStatus.Confirmed)">Потвърдена</option>
+                    <option value="2" selected="@(Model.Status == OrderStatus.Shipped)">Изпратена</option>
+                    <option value="3" selected="@(Model.Status == OrderStatus.Completed)">Завършена</option>
+                    <option value="4" selected="@(Model.Status == OrderStatus.Cancelled)">Отказана</option>
+                </select>
+                <button type="submit" class="btn btn-moto">Запиши</button>
+            </form>
+            <p class="small text-muted mt-2">При отказ на поръчката моторите се връщат обратно в наличност.</p>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="form-box">
+            <h2 class="h5 fw-bold">Поръчани мотори</h2>
+            <table class="table">
+                <thead><tr><th>Мотор</th><th>Цена</th><th>Брой</th><th class="text-end">Сума</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.MotorcycleName</td>
+                            <td>@Format.Price(item.Price)</td>
+                            <td>@item.Quantity</td>
+                            <td class="text-end">@Format.Price(item.Price * item.Quantity)</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr><th colspan="3">Общо</th><th class="text-end moto-price">@Format.Price(Model.Total)</th></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-outline-secondary">&larr; Всички поръчки</a>

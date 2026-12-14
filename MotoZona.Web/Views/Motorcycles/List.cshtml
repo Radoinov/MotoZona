@@ -1,0 +1,73 @@
+@model MotorcycleListViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+@section Hero {
+    <div class="page-header">
+        <h1>@Model.Title</h1>
+        <p>@Model.Subtitle</p>
+    </div>
+}
+
+<!-- Филтър за търсене -->
+<form method="get" asp-action="@Model.Action" class="filter-box">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Търсене</label>
+            <input type="text" name="Search" value="@Model.Filter.Search" class="form-control" placeholder="Марка или модел" />
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label">Марка</label>
+            <select name="BrandId" class="form-select">
+                <option value="">Всички</option>
+                @foreach (var brand in Model.Brands)
+                {
+                    <option value="@brand.Id" selected="@(Model.Filter.BrandId == brand.Id)">@brand.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label">Категория</label>
+            <select name="CategoryId" class="form-select">
+                <option value="">Всички</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(Model.Filter.CategoryId == category.Id)">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label">Цена до (€)</label>
+            <input type="number" name="MaxPrice" value="@Model.Filter.MaxPrice" class="form-control" min="0" step="500" />
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label">Подреди по</label>
+            <select name="Sort" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.Filter.Sort))">Най-нови</option>
+                <option value="price_asc" selected="@(Model.Filter.Sort == "price_asc")">Цена (възходящо)</option>
+                <option value="price_desc" selected="@(Model.Filter.Sort == "price_desc")">Цена (низходящо)</option>
+                <option value="year" selected="@(Model.Filter.Sort == "year")">Година</option>
+            </select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-moto">Търси</button>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted">Намерени мотори: <strong>@Model.Motorcycles.Count</strong></p>
+
+@if (Model.Motorcycles.Count == 0)
+{
+    <div class="alert alert-warning">
+        Няма мотори, които отговарят на търсенето. <a asp-action="@Model.Action">Изчисти филтъра</a>
+    </div>
+}
+
+<div class="row">
+    @foreach (var motorcycle in Model.Motorcycles)
+    {
+        <partial name="_MotorcycleCard" model="motorcycle" />
+    }
+</div>

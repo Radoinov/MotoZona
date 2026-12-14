@@ -1,0 +1,35 @@
+@model List<Brand>
+@{
+    ViewData["Title"] = "Марки";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap">
+    <h1>Марки</h1>
+    <a asp-action="Create" class="btn btn-moto mb-3">+ Нова марка</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table admin-table table-moto align-middle">
+        <thead>
+            <tr><th>№</th><th>Марка</th><th>Държава</th><th>Мотори</th><th class="text-end">Действия</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var brand in Model)
+            {
+                <tr>
+                    <td>@brand.Id</td>
+                    <td class="fw-bold">@brand.Name</td>
+                    <td>@brand.Country</td>
+                    <td>@brand.Motorcycles.Count</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-sm btn-outline-primary">Редактирай</a>
+                        <form asp-action="Delete" asp-route-id="@brand.Id" method="post" class="d-inline confirm-delete"
+                              data-confirm="Изтриване на марка „@brand.Name“?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

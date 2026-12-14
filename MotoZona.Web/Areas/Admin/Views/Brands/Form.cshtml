@@ -1,0 +1,37 @@
+@model Brand
+@{
+    bool isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Редактиране на марка" : "Нова марка";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="form-box" style="max-width: 700px;">
+    <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Country" class="form-label"></label>
+            <input asp-for="Country" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="LogoUrl" class="form-label">Адрес на лого (по желание)</label>
+            <input asp-for="LogoUrl" class="form-control" placeholder="/images/brands/honda.png" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Description"></span>
+        </div>
+        <button type="submit" class="btn btn-moto">Запиши</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

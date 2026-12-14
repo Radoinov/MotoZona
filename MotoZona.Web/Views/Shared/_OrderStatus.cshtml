@@ -1,0 +1,14 @@
+@model OrderStatus
+@* Цветен етикет за статуса на поръчката *@
+@{
+    string text = "Нова";
+    string css = "bg-primary";
+    switch (Model)
+    {
+        case OrderStatus.Confirmed: text = "Потвърдена"; css = "bg-info text-dark"; break;
+        case OrderStatus.Shipped: text = "Изпратена"; css = "bg-warning text-dark"; break;
+        case OrderStatus.Completed: text = "Завършена"; css = "bg-success"; break;
+        case OrderStatus.Cancelled: text = "Отказана"; css = "bg-danger"; break;
+    }
+}
+<span class="badge @css">@text</span>

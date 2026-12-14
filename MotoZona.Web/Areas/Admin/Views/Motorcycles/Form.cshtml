@@ -1,0 +1,100 @@
+@model Motorcycle
+@{
+    bool isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Редактиране на мотор" : "Нов мотор";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="form-box">
+    <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ImageUrl" />
+        <input type="hidden" asp-for="CreatedOn" />
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="BrandId" class="form-label"></label>
+                <select asp-for="BrandId" asp-items="ViewBag.Brands" class="form-select"></select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Model" class="form-label"></label>
+                <input asp-for="Model" class="form-control" />
+                <span asp-validation-for="Model"></span>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="CategoryId" class="form-label"></label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" min="1" />
+                <span asp-validation-for="Price"></span>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" type="number" min="0" />
+                <span asp-validation-for="Quantity"></span>
+            </div>
+            <div class="col-md-4 mb-3 d-flex align-items-end">
+                <div class="form-check form-switch fs-5">
+                    <input asp-for="IsNew" class="form-check-input" />
+                    <label asp-for="IsNew" class="form-check-label"></label>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3 mb-3">
+                <label asp-for="Year" class="form-label"></label>
+                <input asp-for="Year" class="form-control" type="number" />
+                <span asp-validation-for="Year"></span>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <label asp-for="EngineCc" class="form-label"></label>
+                <input asp-for="EngineCc" class="form-control" type="number" />
+                <span asp-validation-for="EngineCc"></span>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <label asp-for="Power" class="form-label"></label>
+                <input asp-for="Power" class="form-control" type="number" />
+                <span asp-validation-for="Power"></span>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <label asp-for="Color" class="form-label"></label>
+                <input asp-for="Color" class="form-control" />
+            </div>
+            <div class="col-md-3 mb-3" id="mileageGroup">
+                <label asp-for="Mileage" class="form-label"></label>
+                <input asp-for="Mileage" class="form-control" type="number" min="0" />
+                <span asp-validation-for="Mileage"></span>
+            </div>
+
+            <div class="col-12 mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Description"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="imageFile" class="form-label">Снимка @(isEdit ? "(изберете само ако искате да я смените)" : "")</label>
+                <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                <span asp-validation-for="ImageUrl"></span>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="col-md-6 mb-3">
+                    <p class="form-label">Сегашна снимка</p>
+                    <img id="imagePreview" src="@Model.ImageUrl" alt="Сегашна снимка" />
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-moto btn-lg">Запиши</button>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Отказ</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

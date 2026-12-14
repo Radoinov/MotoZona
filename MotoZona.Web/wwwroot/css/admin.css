@@ -1,0 +1,94 @@
+/* Стилове само за администраторския панел */
+
+.admin-label {
+    font-size: 12px;
+    color: #aaa;
+    text-transform: lowercase;
+    margin-left: 6px;
+}
+
+.admin-sidebar {
+    background-color: #1c1c1c;
+    min-height: calc(100vh - 70px);
+    padding-top: 20px;
+}
+
+.admin-sidebar a,
+.admin-sidebar .btn-link {
+    display: block;
+    color: #ccc;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+}
+
+.admin-sidebar a.active {
+    background-color: #2b2b2b;
+    color: #fff;
+    border-left-color: var(--moto-orange);
+}
+
+.admin-content {
+    padding: 25px;
+}
+
+.admin-content h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* Карти със статистика на таблото */
+.stat-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid var(--moto-orange);
+    text-decoration: none;
+    color: #222;
+    display: block;
+}
+
+.stat-card:hover {
+    color: #222;
+}
+
+.admin-sidebar a:hover {
+    color: #ccc;
+}
+
+.admin-sidebar a.active:hover {
+    color: #fff;
+}
+
+.stat-card .value {
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.stat-card .label {
+    color: #777;
+}
+
+.stat-card.warning {
+    border-left-color: #dc3545;
+}
+
+.admin-table {
+    background-color: #fff;
+}
+
+.admin-thumb {
+    width: 70px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+#imagePreview {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    margin-top: 10px;
+}

@@ -1,0 +1,118 @@
+@model ContactsViewModel
+@{
+    ViewData["Title"] = "Контакти и сервиз";
+}
+
+@section Hero {
+    <div class="page-header">
+        <h1>Контакти и сервиз</h1>
+        <p>Свържете се с нас или запазете час за сервиз</p>
+    </div>
+}
+
+<div class="row mb-4">
+    <div class="col-lg-5 mb-4">
+        <div class="contact-info">
+            @if (Model.Contacts != null)
+            {
+                <h3>@Model.Contacts.Title</h3>
+                @foreach (var line in Model.Contacts.Content.Split('\n'))
+                {
+                    <p>@line</p>
+                }
+            }
+        </div>
+    </div>
+    <div class="col-lg-7 mb-4">
+        <iframe class="map-frame" title="Карта"
+                src="https://maps.google.com/maps?q=%D0%B1%D1%83%D0%BB.%20%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%20%D0%91%D0%BE%D1%82%D0%B5%D0%B2%20%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2&output=embed"
+                loading="lazy"></iframe>
+    </div>
+</div>
+
+@if (Model.Service != null)
+{
+    <section>
+        <h2 class="section-title">@Model.Service.Title</h2>
+        @foreach (var line in Model.Service.Content.Split('\n'))
+        {
+            <p>@line</p>
+        }
+    </section>
+}
+
+<!-- Цени на услугите -->
+<section>
+    <h2 class="section-title">Цени на сервизни услуги</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-moto">
+            <thead>
+                <tr><th>Услуга</th><th>Време</th><th class="text-end">Цена от</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Годишно обслужване (масло и филтри)</td><td>1-2 часа</td><td class="text-end">60 €</td></tr>
+                <tr><td>Смяна на гуми (чифт) и баланс</td><td>1 час</td><td class="text-end">35 €</td></tr>
+                <tr><td>Компютърна диагностика</td><td>30 мин.</td><td class="text-end">25 €</td></tr>
+                <tr><td>Смяна на верига и зъбни колела</td><td>1-2 часа</td><td class="text-end">40 €</td></tr>
+                <tr><td>Подготовка за технически преглед</td><td>1 час</td><td class="text-end">30 €</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Формуляр за заявка -->
+<section class="form-box mt-4">
+    <h2 class="section-title mt-0">Запазете час или изпратете запитване</h2>
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Request.Name" class="form-label"></label>
+                <input asp-for="Request.Name" class="form-control" />
+                <span asp-validation-for="Request.Name"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Request.Phone" class="form-label"></label>
+                <input asp-for="Request.Phone" class="form-control" type="tel" />
+                <span asp-validation-for="Request.Phone"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Request.Email" class="form-label"></label>
+                <input asp-for="Request.Email" class="form-control" type="email" />
+                <span asp-validation-for="Request.Email"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Request.ServiceType" class="form-label"></label>
+                <select asp-for="Request.ServiceType" class="form-select">
+                    <option value="">-- Изберете --</option>
+                    <option>Годишно обслужване</option>
+                    <option>Смяна на гуми</option>
+                    <option>Диагностика</option>
+                    <option>Ремонт</option>
+                    <option>Тестово каране</option>
+                    <option>Запитване за мотор</option>
+                    <option>Друго</option>
+                </select>
+                <span asp-validation-for="Request.ServiceType"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Request.MotorcycleInfo" class="form-label"></label>
+                <input asp-for="Request.MotorcycleInfo" class="form-control" placeholder="напр. Honda CB500F, 2019" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Request.PreferredDate" class="form-label"></label>
+                <input asp-for="Request.PreferredDate" class="form-control" type="date" />
+            </div>
+            <div class="col-12 mb-3">
+                <label asp-for="Request.Message" class="form-label"></label>
+                <textarea asp-for="Request.Message" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Request.Message"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-moto btn-lg">Изпрати заявката</button>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

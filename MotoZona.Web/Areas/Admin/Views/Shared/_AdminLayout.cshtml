@@ -1,0 +1,67 @@
+@{
+    string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Админ панел - МотоЗона</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-dark main-nav sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand logo" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                <span class="logo-moto">Мото</span><span class="logo-zona">Зона</span>
+                <small class="admin-label">админ</small>
+            </a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminMenu" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-none d-lg-flex align-items-center">
+                <span class="text-light me-3 small">@User.Identity?.Name</span>
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-light me-2" target="_blank">Виж сайта</a>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-sm btn-moto">Изход</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Администраторско меню -->
+            <aside class="col-lg-2 admin-sidebar collapse d-lg-block" id="adminMenu">
+                <ul class="nav flex-column">
+                    <li><a class="@(controller == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">&#128200; Табло</a></li>
+                    <li><a class="@(controller == "Motorcycles" ? "active" : "")" asp-controller="Motorcycles" asp-action="Index">&#127949; Мотори</a></li>
+                    <li><a class="@(controller == "Categories" ? "active" : "")" asp-controller="Categories" asp-action="Index">&#128193; Категории</a></li>
+                    <li><a class="@(controller == "Brands" ? "active" : "")" asp-controller="Brands" asp-action="Index">&#127991; Марки</a></li>
+                    <li><a class="@(controller == "Orders" ? "active" : "")" asp-controller="Orders" asp-action="Index">&#128230; Поръчки</a></li>
+                    <li><a class="@(controller == "ServiceRequests" ? "active" : "")" asp-controller="ServiceRequests" asp-action="Index">&#128295; Заявки за сервиз</a></li>
+                    <li><a class="@(controller == "Pages" ? "active" : "")" asp-controller="Pages" asp-action="Index">&#128221; Страници</a></li>
+                    <li class="d-lg-none"><a asp-area="" asp-controller="Home" asp-action="Index">&#127968; Към сайта</a></li>
+                    <li class="d-lg-none">
+                        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-link">&#128682; Изход</button>
+                        </form>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="col-lg-10 admin-content">
+                <partial name="_Alerts" />
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

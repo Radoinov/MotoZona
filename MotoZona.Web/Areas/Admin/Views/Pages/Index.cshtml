@@ -1,0 +1,27 @@
+@model List<PageContent>
+@{
+    ViewData["Title"] = "Страници";
+}
+
+<h1>Редактиране на страници</h1>
+<p class="text-muted">Тук можете да промените текстовете, които се показват на сайта.</p>
+
+<div class="table-responsive">
+    <table class="table admin-table table-moto align-middle">
+        <thead>
+            <tr><th>Страница</th><th>Заглавие</th><th>Последна промяна</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                string name = item.Key == "home" ? "Начало" : item.Key == "contacts" ? "Контакти" : item.Key == "service" ? "Сервиз" : item.Key;
+                <tr>
+                    <td class="fw-bold">@name</td>
+                    <td>@item.Title</td>
+                    <td>@Format.DateTime(item.UpdatedOn)</td>
+                    <td class="text-end"><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Редактирай</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

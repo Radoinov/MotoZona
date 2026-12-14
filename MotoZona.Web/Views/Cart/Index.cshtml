@@ -1,0 +1,72 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Количка";
+    decimal total = Model.Sum(i => i.Motorcycle!.Price * i.Quantity);
+}
+
+<h1 class="section-title">&#128722; Моята количка</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="text-center my-5">
+        <p class="lead">Количката е празна.</p>
+        <a asp-controller="Motorcycles" asp-action="New" class="btn btn-moto me-2">Нови мотори</a>
+        <a asp-controller="Motorcycles" asp-action="Used" class="btn btn-outline-moto">Употребявани мотори</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle table-moto bg-white">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Мотор</th>
+                    <th>Единична цена</th>
+                    <th style="width: 170px;">Брой</th>
+                    <th class="text-end">Сума</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><img src="@item.Motorcycle!.ImageUrl" alt="" class="cart-img" /></td>
+                        <td>
+                            <a asp-controller="Motorcycles" asp-action="Details" asp-route-id="@item.MotorcycleId" class="fw-bold">@item.Motorcycle.FullName</a><br />
+                            <small class="text-muted">@(item.Motorcycle.IsNew ? "Нов" : "Употребяван"), @item.Motorcycle.Year г.</small>
+                        </td>
+                        <td>@Format.Price(item.Motorcycle.Price)</td>
+                        <td>
+                            <form asp-action="Update" method="post" class="d-flex">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="number" name="quantity" value="@item.Quantity" min="1" max="@item.Motorcycle.Quantity" class="form-control form-control-sm me-1" style="width: 70px;" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="Обнови">&#8635;</button>
+                            </form>
+                        </td>
+                        <td class="text-end fw-bold">@Format.Price(item.Motorcycle.Price * item.Quantity)</td>
+                        <td class="text-end">
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Премахни">&#10006;</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end fw-bold">Общо:</td>
+                    <td class="text-end moto-price">@Format.Price(total)</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+        <a asp-controller="Motorcycles" asp-action="All" class="btn btn-outline-secondary">&larr; Продължи пазаруването</a>
+        <a asp-action="Checkout" class="btn btn-moto btn-lg">Към поръчката &rarr;</a>
+    </div>
+}

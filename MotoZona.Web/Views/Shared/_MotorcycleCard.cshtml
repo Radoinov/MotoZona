@@ -1,0 +1,34 @@
+@model Motorcycle
+@* Карта с един мотор - използва се на няколко страници *@
+<div class="col-sm-6 col-lg-4 mb-4">
+    <div class="moto-card h-100">
+        <a asp-controller="Motorcycles" asp-action="Details" asp-route-id="@Model.Id" class="moto-card-img">
+            <img src="@(Model.ImageUrl ?? "/images/no-image.jpg")" alt="@Model.FullName" loading="lazy" />
+            @if (Model.IsNew)
+            {
+                <span class="badge-new">НОВ</span>
+            }
+            else
+            {
+                <span class="badge-used">УПОТРЕБЯВАН</span>
+            }
+        </a>
+        <div class="moto-card-body">
+            <p class="moto-card-category">@Model.Category?.Name</p>
+            <h3 class="moto-card-title">@Model.FullName</h3>
+            <ul class="moto-card-specs">
+                <li>@Model.Year г.</li>
+                <li>@Model.EngineCc куб.см</li>
+                <li>@Model.Power к.с.</li>
+                @if (!Model.IsNew)
+                {
+                    <li>@Format.Km(Model.Mileage)</li>
+                }
+            </ul>
+            <div class="moto-card-footer">
+                <span class="moto-price">@Format.Price(Model.Price)</span>
+                <a asp-controller="Motorcycles" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-moto">Виж повече</a>
+            </div>
+        </div>
+    </div>
+</div>

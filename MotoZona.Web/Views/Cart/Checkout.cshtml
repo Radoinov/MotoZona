@@ -1,0 +1,61 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Поръчка";
+}
+
+<h1 class="section-title">Завършване на поръчката</h1>
+
+<div class="row">
+    <div class="col-lg-7 mb-4">
+        <div class="form-box">
+            <h2 class="h5 fw-bold mb-3">Данни за доставка</h2>
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Order.FullName" class="form-label"></label>
+                    <input asp-for="Order.FullName" class="form-control" />
+                    <span asp-validation-for="Order.FullName"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Order.Phone" class="form-label"></label>
+                    <input asp-for="Order.Phone" class="form-control" type="tel" />
+                    <span asp-validation-for="Order.Phone"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Order.Address" class="form-label"></label>
+                    <input asp-for="Order.Address" class="form-control" placeholder="Град, улица, номер" />
+                    <span asp-validation-for="Order.Address"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Order.Note" class="form-label"></label>
+                    <textarea asp-for="Order.Note" class="form-control" rows="3"></textarea>
+                </div>
+                <p class="small text-muted">Плащането се извършва при получаване или по банков път след потвърждение от наш служител.</p>
+                <button type="submit" class="btn btn-moto btn-lg w-100">Потвърди поръчката</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="form-box">
+            <h2 class="h5 fw-bold mb-3">Вашата поръчка</h2>
+            <ul class="list-group mb-3">
+                @foreach (var item in Model.Items)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@item.Motorcycle!.FullName <small class="text-muted">x @item.Quantity</small></span>
+                        <strong>@Format.Price(item.Motorcycle.Price * item.Quantity)</strong>
+                    </li>
+                }
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="fw-bold">Общо</span>
+                    <span class="moto-price">@Format.Price(Model.Total)</span>
+                </li>
+            </ul>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">&larr; Обратно към количката</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

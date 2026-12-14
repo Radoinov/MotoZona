@@ -1,0 +1,88 @@
+@model MotorcycleDetailsViewModel
+@{
+    var m = Model.Motorcycle;
+    ViewData["Title"] = m.FullName;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Начало</a></li>
+        @if (m.IsNew)
+        {
+            <li class="breadcrumb-item"><a asp-action="New">Нови мотори</a></li>
+        }
+        else
+        {
+            <li class="breadcrumb-item"><a asp-action="Used">Употребявани мотори</a></li>
+        }
+        <li class="breadcrumb-item active" aria-current="page">@m.FullName</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-lg-7 mb-4">
+        <img src="@(m.ImageUrl ?? "/images/no-image.jpg")" alt="@m.FullName" class="details-img" />
+    </div>
+    <div class="col-lg-5">
+        <span class="badge @(m.IsNew ? "bg-warning text-dark" : "bg-secondary")">@(m.IsNew ? "Нов мотор" : "Употребяван мотор")</span>
+        <h1 class="fw-bold mt-2">@m.FullName</h1>
+        <p class="text-muted">@m.Category?.Name &bull; @m.Brand?.Country</p>
+        <div class="details-price mb-3">@Format.Price(m.Price)</div>
+
+        @if (m.Quantity > 0)
+        {
+            <p class="text-success fw-bold">&#10004; В наличност (@m.Quantity бр.)</p>
+
+            @if (User.IsInRole(DbSeeder.ClientRole))
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="id" value="@m.Id" />
+                    <button type="submit" class="btn btn-moto btn-lg w-100">&#128722; Добави в количката</button>
+                </form>
+            }
+            else if (User.IsInRole(DbSeeder.AdminRole))
+            {
+                <a asp-area="Admin" asp-controller="Motorcycles" asp-action="Edit" asp-route-id="@m.Id" class="btn btn-dark w-100">&#9998; Редактирай мотора</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path" class="btn btn-moto btn-lg w-100">Влез, за да купиш</a>
+                <p class="small text-muted mt-2">Нямате профил? <a asp-controller="Account" asp-action="Register">Регистрирайте се</a></p>
+            }
+        }
+        else
+        {
+            <p class="text-danger fw-bold">&#10008; Няма наличност</p>
+            <a asp-controller="Contacts" asp-action="Index" class="btn btn-outline-moto w-100">Направи запитване</a>
+        }
+
+        <table class="table table-bordered spec-table mt-4">
+            <tr><th>Марка</th><td>@m.Brand?.Name</td></tr>
+            <tr><th>Модел</th><td>@m.Model</td></tr>
+            <tr><th>Категория</th><td>@m.Category?.Name</td></tr>
+            <tr><th>Година</th><td>@m.Year</td></tr>
+            <tr><th>Обем на двигателя</th><td>@m.EngineCc куб.см</td></tr>
+            <tr><th>Мощност</th><td>@m.Power к.с.</td></tr>
+            <tr><th>Пробег</th><td>@(m.IsNew ? "0 км (нов)" : Format.Km(m.Mileage))</td></tr>
+            <tr><th>Цвят</th><td>@m.Color</td></tr>
+        </table>
+    </div>
+</div>
+
+<section class="mt-3">
+    <h2 class="section-title">Описание</h2>
+    <p style="white-space: pre-line;">@m.Description</p>
+</section>
+
+@if (Model.Similar.Count > 0)
+{
+    <section>
+        <h2 class="section-title">Подобни мотори</h2>
+        <div class="row">
+            @foreach (var item in Model.Similar)
+            {
+                <partial name="_MotorcycleCard" model="item" />
+            }
+        </div>
+    </section>
+}

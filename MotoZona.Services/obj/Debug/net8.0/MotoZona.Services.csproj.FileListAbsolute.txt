@@ -1,0 +1,15 @@
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\bin\Debug\net8.0\MotoZona.Services.deps.json
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\bin\Debug\net8.0\MotoZona.Services.dll
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\bin\Debug\net8.0\MotoZona.Services.pdb
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\bin\Debug\net8.0\MotoZona.Data.dll
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\bin\Debug\net8.0\MotoZona.Data.pdb
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.csproj.AssemblyReference.cache
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.AssemblyInfoInputs.cache
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.AssemblyInfo.cs
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.csproj.CoreCompileInputs.cache
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.175A4BE6.Up2Date
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.dll
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\refint\MotoZona.Services.dll
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\MotoZona.Services.pdb
+C:\Users\User\Downloads\MotoZona_1\MotoZona\MotoZona.Services\obj\Debug\net8.0\ref\MotoZona.Services.dll

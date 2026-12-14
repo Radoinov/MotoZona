@@ -1,0 +1,41 @@
+@model List<ServiceRequest>
+@{
+    ViewData["Title"] = "Заявки за сервиз";
+}
+
+<h1>Заявки за сервиз и запитвания</h1>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Няма получени заявки.</p>
+}
+
+@foreach (var r in Model)
+{
+    <div class="card mb-3 shadow-sm @(r.IsProcessed ? "opacity-50" : "border-warning")">
+        <div class="card-header d-flex justify-content-between flex-wrap">
+            <strong>@r.ServiceType</strong>
+            <span>@Format.DateTime(r.CreatedOn)</span>
+        </div>
+        <div class="card-body">
+            <p class="mb-1"><strong>@r.Name</strong> &bull; &#9742; @r.Phone @(string.IsNullOrEmpty(r.Email) ? "" : " • " + r.Email)</p>
+            @if (!string.IsNullOrEmpty(r.MotorcycleInfo))
+            {
+                <p class="mb-1">Мотор: @r.MotorcycleInfo</p>
+            }
+            @if (r.PreferredDate.HasValue)
+            {
+                <p class="mb-1">Желана дата: @Format.Date(r.PreferredDate.Value)</p>
+            }
+            <p class="mb-2 fst-italic">„@r.Message“</p>
+            <form asp-action="Toggle" asp-route-id="@r.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm @(r.IsProcessed ? "btn-outline-secondary" : "btn-success")">
+                    @(r.IsProcessed ? "Върни като необработена" : "✔ Маркирай като обработена")
+                </button>
+            </form>
+            <form asp-action="Delete" asp-route-id="@r.Id" method="post" class="d-inline confirm-delete">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+            </form>
+        </div>
+    </div>
+}
